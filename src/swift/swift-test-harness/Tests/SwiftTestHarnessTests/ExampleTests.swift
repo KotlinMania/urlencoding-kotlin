@@ -1,21 +1,21 @@
 #if canImport(Testing)
 import Testing
-import Template
+import Urlencoding
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
+@Suite("Urlencoding Swift Export Tests")
+struct UrlencodingExampleExportTests {
+    @Test("Urlencoding swift module imported cleanly")
     func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+        #expect(enc.encode(data: "this that") == "this%20that")
     }
 }
 #elseif canImport(XCTest)
 import XCTest
-import Template
+import Urlencoding
 
-final class TemplateExportTests: XCTestCase {
+final class UrlencodingExampleExportTests: XCTestCase {
     func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
+        XCTAssertEqual(enc.encode(data: "this that"), "this%20that")
     }
 }
 #endif
